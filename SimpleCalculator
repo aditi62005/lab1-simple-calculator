@@ -1,0 +1,62 @@
+import java.util.Scanner;
+
+public class SimpleCalculator {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        double result = 0;
+        boolean firstInput = true;
+
+        while (true) {
+            String input = scanner.nextLine();
+
+            if (input.equalsIgnoreCase("exit")) {
+                break;
+            }
+
+            if (isNumber(input)) {
+                double number = Double.parseDouble(input);
+                if (firstInput) {
+                    result = number;
+                    firstInput = false;
+                } else {
+                    result = number;
+                }
+                System.out.println("= " + result);
+            } else if (isOperator(input)) {
+                String next = scanner.nextLine();
+                if (isNumber(next)) {
+                    double number = Double.parseDouble(next);
+                    switch (input) {
+                        case "+": result += number; break;
+                        case "-": result -= number; break;
+                        case "*": result *= number; break;
+                        case "/": 
+                            if (number != 0) result /= number;
+                            else System.out.println("Error: Division by zero");
+                            break;
+                        case "=": break;
+                    }
+                    System.out.println("= " + result);
+                } else {
+                    System.out.println("Invalid input");
+                }
+            } else {
+                System.out.println("Invalid input");
+            }
+        }
+        scanner.close();
+    }
+
+    public static boolean isNumber(String s) {
+        try {
+            Double.parseDouble(s);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+    public static boolean isOperator(String s) {
+        return s.equals("+") || s.equals("-") || s.equals("*") || s.equals("/") || s.equals("=");
+    }
+}
